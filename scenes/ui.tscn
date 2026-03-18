@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://j3il8v18nwfr"]
+
+[ext_resource type="Script" uid="uid://c3n4q7th3qp8s" path="res://scenes/ui.gd" id="1_gdt2y"]
+[ext_resource type="Texture2D" uid="uid://bkpjsxv4x324c" path="res://assets/heart.png" id="1_yev5y"]
+[ext_resource type="FontFile" uid="uid://bax1yhybitr28" path="res://assets/font/Backso.otf" id="2_gdt2y"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_gdt2y")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -323.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control"]
+position = Vector2(29.875, 29.375)
+scale = Vector2(0.0200862, 0.020431)
+texture = ExtResource("1_yev5y")
+
+[node name="Life" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 16.0
+offset_right = 55.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("2_gdt2y")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameStatus" type="Label" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -245.5
+offset_top = 103.0
+offset_right = 245.5
+offset_bottom = 197.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_gdt2y")
+theme_override_font_sizes/font_size = 90
+text = "Game Status"
+
+[node name="RestartButton" type="Button" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.0
+offset_top = 76.5
+offset_right = 167.0
+offset_bottom = 175.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_gdt2y")
+theme_override_font_sizes/font_size = 64
+text = "Restart"
+
+[connection signal="pressed" from="Control/RestartButton" to="." method="_on_restart_button_pressed"]

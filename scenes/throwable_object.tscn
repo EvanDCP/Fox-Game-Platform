@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://df2pxs26v4vkn"]
+
+[ext_resource type="Texture2D" uid="uid://crx07i0c3xn5w" path="res://assets/donut.png" id="1_2x8qv"]
+[ext_resource type="Script" uid="uid://bg8mt4e7mvi1h" path="res://scenes/throwable_object.gd" id="1_i5hmi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i5hmi"]
+radius = 7.07107
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_elth7"]
+radius = 9.0
+
+[node name="ThrowableObject" type="RigidBody2D"]
+scale = Vector2(0.675, 0.675)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_i5hmi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i5hmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("1_2x8qv")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_elth7")
